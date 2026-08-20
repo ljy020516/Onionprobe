@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
