@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import re
 import json
 import glob
@@ -11,10 +14,10 @@ from multiprocessing import Manager
 # 全局配置
 BATCH_SIZE = 1000  # 每1000个中继保存一个文件
 STATE_FILE = "processing_state.json"  # 记录处理进度的状态文件
-BANDWIDTH_BASE_PATH = r"/data/ljy/darknet/dataset"
-MAPPING_FILE_PATH = r"/data/ljy/darknet/feature_attract/bandwidth_feature/relay_time_fingerprint_mapping_2025.txt"
-OUTPUT_BASE_PATH = r"/data/ljy/darknet/feature_attract/bandwidth_feature/all_feature_2025"
-US_INSTITUTION_MAPPING = r"/data/ljy/darknet/feature_attract/bandwidth_feature/us_institutions_version_changes_2025.json"
+BANDWIDTH_BASE_PATH = os.path.join(BASE_DIR, "dataset")
+MAPPING_FILE_PATH = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/relay_time_fingerprint_mapping_2025.txt")
+OUTPUT_BASE_PATH = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_feature_2025")
+US_INSTITUTION_MAPPING = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/us_institutions_version_changes_2025.json")
 HOURS_IN_30_DAYS = 30 * 24  # 720小时
 
 # 时间分组定义（按月份划分）

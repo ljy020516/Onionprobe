@@ -1,9 +1,12 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import json
 import os
 from shutil import copy2
 
 # 配置参数
-FILE_PATH = "/data/ljy/darknet/feature_attract/bandwidth_feature/all_feature/relays_features_batch_102.json"
+FILE_PATH = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_feature/relays_features_batch_102.json")
 TARGET_GROUP = "group3"
 TARGET_GROUP_ID = 30001
 

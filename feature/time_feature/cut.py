@@ -1,10 +1,13 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 
 # -------------------------- 1. 配置文件路径 --------------------------
 # 原文件路径（根据你的实际路径调整，若路径正确可直接使用）
-input_file_path = "/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_2025.txt"
+input_file_path = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_2025.txt")
 # 输出文件路径（在原路径基础上加"_last720"后缀，避免覆盖原文件）
-output_file_path = "/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt"
+output_file_path = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt")
 
 # -------------------------- 2. 批量处理每行数据 --------------------------
 try:

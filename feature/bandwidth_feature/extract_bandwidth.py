@@ -1,10 +1,13 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import json
 import glob
 import os
 from pathlib import Path
 
-target_file = Path('/mnt/data/ljy/darknet/feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt')
-out_dir = Path('/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_2024_2025')
+target_file = Path(os.path.join(BASE_DIR, 'feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt'))
+out_dir = Path(os.path.join(BASE_DIR, 'feature_attract/bandwidth_feature/all_2024_2025'))
 out_dir.mkdir(parents=True, exist_ok=True)
 
 print("Loading targets...")
@@ -55,11 +58,11 @@ def process_dir(d_path):
             print(f"Error processing {file_path}: {e}")
 
 print("Processing all_2025...")
-process_dir('/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_2025')
+process_dir(os.path.join(BASE_DIR, 'feature_attract/bandwidth_feature/all_2025'))
 print(f"Found {len(found)} targets after all_2025.")
 
 print("Processing all...")
-process_dir('/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all')
+process_dir(os.path.join(BASE_DIR, 'feature_attract/bandwidth_feature/all'))
 
 flush_chunk()
 print(f"Done. Found {len(found)} out of {len(targets)} target IP_PORTs.")

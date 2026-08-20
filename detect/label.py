@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import glob
 import re
@@ -215,9 +218,9 @@ def main():
     """
     # -------------------------- 路径配置 --------------------------
     # 恶意中继列表路径（请确认与实际文件一致）
-    MALICIOUS_FILE_PATH = "/mnt/data/ljy/darknet/feature_attract/mal_fps_2024_2025.txt"
+    MALICIOUS_FILE_PATH = os.path.join(BASE_DIR, "feature_attract/mal_fps_2024_2025.txt")
     # 合并后的特征文件目录（请确认与实际目录一致）
-    FEATURE_DIR = "/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025"
+    FEATURE_DIR = os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025")
     # 手动指定进程数（None则自动计算，建议保持None）
     MANUAL_WORKERS = None
     # ---------------------------------------------------------------

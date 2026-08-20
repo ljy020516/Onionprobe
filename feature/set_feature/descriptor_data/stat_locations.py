@@ -1,8 +1,11 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
 import json
 from collections import Counter
 
 def main():
-    filepath = '/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data/2026_01.json'
+    filepath = os.path.join(BASE_DIR, 'feature_attract/set_feature/descriptor_data/2026_01.json')
     
     print(f"Loading data from {filepath}...")
     try:

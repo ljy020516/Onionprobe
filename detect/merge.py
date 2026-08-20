@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import glob
 import re
@@ -178,10 +181,10 @@ def process_bandwidth_files(bandwidth_dir, set_feature_map, time_feature_map, ou
 
 def main():
     # 配置文件路径
-    bandwidth_dir = "/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_2026_02"
-    set_feature_path = "/mnt/data/ljy/darknet/feature_attract/set_feature/feature/set_feature_2026_02.json"
-    time_feature_path = "/mnt/data/ljy/darknet/feature_attract/time_feature/feature/time_feature_2026_02.json"
-    output_dir = "/mnt/data/ljy/darknet/adversarial_learning/feature_2026_02"
+    bandwidth_dir = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_2026_02")
+    set_feature_path = os.path.join(BASE_DIR, "feature_attract/set_feature/feature/set_feature_2026_02.json")
+    time_feature_path = os.path.join(BASE_DIR, "feature_attract/time_feature/feature/time_feature_2026_02.json")
+    output_dir = os.path.join(BASE_DIR, "adversarial_learning/feature_2026_02")
     
     # 加载配置特征
     set_feature_map = load_set_features(set_feature_path)

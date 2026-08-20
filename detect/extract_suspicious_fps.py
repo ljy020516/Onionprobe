@@ -1,10 +1,13 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
 import sys
 import os
 
 def main():
-    suspicious_file = "/mnt/data/ljy/darknet/adversarial_learning/suspicious_relays_discriminator_2026_02.txt"
-    fingerprint_result_file = "/mnt/data/ljy/darknet/feature_attract/relay_fingerprints_result_2026_02.txt"
-    output_file = "/mnt/data/ljy/darknet/torps-master/suspicious_fingerprint/suspicious_fingerprints_2026_02.txt"
+    suspicious_file = os.path.join(BASE_DIR, "adversarial_learning/suspicious_relays_discriminator_2026_02.txt")
+    fingerprint_result_file = os.path.join(BASE_DIR, "feature_attract/relay_fingerprints_result_2026_02.txt")
+    output_file = os.path.join(BASE_DIR, "torps-master/suspicious_fingerprint/suspicious_fingerprints_2026_02.txt")
     
     # 1. 提取可疑的 IP:Port
     suspicious_ips = set()

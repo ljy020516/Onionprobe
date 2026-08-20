@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import time
 import numpy as np
@@ -1267,7 +1270,7 @@ if __name__ == "__main__":
     import argparse
     
     parser = argparse.ArgumentParser(description='最终对抗训练（结合两个生成器和判别器）')
-    parser.add_argument('--data_dir', type=str, default="/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025",
+    parser.add_argument('--data_dir', type=str, default=os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025"),
                       help='数据目录路径')
     parser.add_argument('--normal_gen', type=str, default="saved_models/best_normal_generator.pth",
                       help='正常样本生成器权重路径')

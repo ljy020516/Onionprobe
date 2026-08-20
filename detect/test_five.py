@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import math
 import numpy as np
@@ -400,7 +403,7 @@ def detect_suspicious_relays(
     feature_dir,
     output_file,
     threshold=0.4,  # 与训练时一致的阈值
-    mal_relay_path="/mnt/data/ljy/darknet/malicious_node/2025/mal.txt",
+    mal_relay_path=os.path.join(BASE_DIR, "malicious_node/2025/mal.txt"),
     all_score_file=None  # 全部中继评分输出文件
 ):
     # 步骤1：初始化设备（与训练一致）
@@ -595,14 +598,14 @@ def detect_suspicious_relays(
 
 if __name__ == "__main__":
     # 核心参数配置（需根据实际路径调整）
-    # DISCRIMINATOR_PATH = "/mnt/data/ljy/darknet/adversarial_learning/models/discriminator_epoch_8700_8871.pth"
-    # DISCRIMINATOR_PATH = "/mnt/data/ljy/darknet/adversarial_learning/models/discriminator_epoch_5600_8791.pth"
-    DISCRIMINATOR_PATH = "/mnt/data/ljy/darknet/adversarial_learning/final_models/discriminator_epoch_1400.pth"
-    CACHE_PATH = "/mnt/data/ljy/darknet/adversarial_learning/data_cache/combined_cached_data.npz"  # 训练时的缓存文件
-    FEATURE_DIR = "/mnt/data/ljy/darknet/adversarial_learning/feature_2026_02"  # 待检测的特征数据目录
-    OUTPUT_FILE = "/mnt/data/ljy/darknet/adversarial_learning/suspicious/suspicious_relays_discriminator_2026_02.txt"  # 可疑中继输出文件
-    ALL_SCORE_FILE = "/mnt/data/ljy/darknet/adversarial_learning/suspicious/all_relay_scores_2026_02.txt"  # 全部中继评分输出文件
-    MAL_RELAY_PATH = "/mnt/data/ljy/darknet/feature_attract/mal_ip_port_list_2026_02.txt"  # 已知恶意中继列表
+    # DISCRIMINATOR_PATH = os.path.join(BASE_DIR, "adversarial_learning/models/discriminator_epoch_8700_8871.pth")
+    # DISCRIMINATOR_PATH = os.path.join(BASE_DIR, "adversarial_learning/models/discriminator_epoch_5600_8791.pth")
+    DISCRIMINATOR_PATH = os.path.join(BASE_DIR, "adversarial_learning/final_models/discriminator_epoch_1400.pth")
+    CACHE_PATH = os.path.join(BASE_DIR, "adversarial_learning/data_cache/combined_cached_data.npz")  # 训练时的缓存文件
+    FEATURE_DIR = os.path.join(BASE_DIR, "adversarial_learning/feature_2026_02")  # 待检测的特征数据目录
+    OUTPUT_FILE = os.path.join(BASE_DIR, "adversarial_learning/suspicious/suspicious_relays_discriminator_2026_02.txt")  # 可疑中继输出文件
+    ALL_SCORE_FILE = os.path.join(BASE_DIR, "adversarial_learning/suspicious/all_relay_scores_2026_02.txt")  # 全部中继评分输出文件
+    MAL_RELAY_PATH = os.path.join(BASE_DIR, "feature_attract/mal_ip_port_list_2026_02.txt")  # 已知恶意中继列表
     DETECTION_THRESHOLD = 0.1  # 与训练时一致的判定阈值
     
     # 启动检测

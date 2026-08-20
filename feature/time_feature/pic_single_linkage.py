@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import numpy as np
 import matplotlib.pyplot as plt
 import os
@@ -523,10 +526,10 @@ def print_smallest_10_clusters(cluster_stats):
 # -------------------------- 6. 主函数（整合所有模块） --------------------------
 def main():
     # 路径配置（根据实际情况调整）
-    input_file = r"/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences.txt"
-    group_info_path = r"/data/ljy/darknet/feature_attract/time_feature/group_distances/240block_group_info.json"
-    distance_path = r"/data/ljy/darknet/feature_attract/time_feature/group_distances/240block_group_distances.csv"
-    output_dir = r"/data/ljy/darknet/feature_attract/time_feature/heatmaps_single_linkage"
+    input_file = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences.txt")
+    group_info_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/240block_group_info.json")
+    distance_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/240block_group_distances.csv")
+    output_dir = os.path.join(BASE_DIR, "feature_attract/time_feature/heatmaps_single_linkage")
     os.makedirs(output_dir, exist_ok=True)
     
     # 1. 并行解析时间序列

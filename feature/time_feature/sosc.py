@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 
 """
 Single command to run all time feature extraction scripts (SOSC - Single Command for Time Feature Extraction)
@@ -39,10 +42,10 @@ def main():
     parser = argparse.ArgumentParser(description='一键运行所有时间特征提取脚本')
     parser.add_argument('--year', type=int, required=True, help='年份，例如：2025')
     parser.add_argument('--month', type=int, required=True, help='月份（1-12），例如：1')
-    parser.add_argument('--base-dir', type=str, default=r"/mnt/data/ljy/darknet/dataset",
+    parser.add_argument('--base-dir', type=str, default=os.path.join(BASE_DIR, "dataset"),
                         help='数据集基础目录路径')
     parser.add_argument('--output-base-dir', type=str, 
-                        default=r"/mnt/data/ljy/darknet/feature_attract/time_feature",
+                        default=os.path.join(BASE_DIR, "feature_attract/time_feature"),
                         help='输出文件基础目录路径')
     
     args = parser.parse_args()
@@ -58,7 +61,7 @@ def main():
     month = args.month
     
     # 输入文件路径
-    occurrence_file = f"/mnt/data/ljy/darknet/feature_attract/set_feature/consensus_data/{year}_{month:02d}_first_last.txt"
+    occurrence_file = os.path.join(BASE_DIR, f"feature_attract/set_feature/consensus_data/{year}_{month:02d}_first_last.txt")
     
     # 输出文件路径
     time_sequence_dir = os.path.join(args.output_base_dir, "time_sequence")

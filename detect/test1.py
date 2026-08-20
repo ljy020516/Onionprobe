@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import numpy as np
 import torch
@@ -223,7 +226,7 @@ def detect_suspicious_relays(
     feature_dir, 
     output_file, 
     threshold=0.4,  # 与训练时一致的阈值
-    mal_relay_path="/mnt/data/ljy/darknet/malicious_node/2025/mal.txt"
+    mal_relay_path=os.path.join(BASE_DIR, "malicious_node/2025/mal.txt")
 ):
     # 步骤1：初始化设备（LightGBM主要使用CPU，保留设备信息用于兼容性）
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -409,12 +412,12 @@ def detect_suspicious_relays(
 
 if __name__ == "__main__":
     # 核心参数配置（指向训练好的LightGBM相关文件）
-    LGB_MODEL_PATH = "/mnt/data/ljy/darknet/adversarial_learning/trained_models/lightgbm_model.pkl"
-    SCALER_PATH = "/mnt/data/ljy/darknet/adversarial_learning/trained_models/standard_scaler.pkl"
-    PROCESSOR_PATH = "/mnt/data/ljy/darknet/adversarial_learning/trained_models/feature_processor.pkl"
-    FEATURE_DIR = "/mnt/data/ljy/darknet/adversarial_learning/feature_2026_01"  # 待检测的特征数据目录
+    LGB_MODEL_PATH = os.path.join(BASE_DIR, "adversarial_learning/trained_models/lightgbm_model.pkl")
+    SCALER_PATH = os.path.join(BASE_DIR, "adversarial_learning/trained_models/standard_scaler.pkl")
+    PROCESSOR_PATH = os.path.join(BASE_DIR, "adversarial_learning/trained_models/feature_processor.pkl")
+    FEATURE_DIR = os.path.join(BASE_DIR, "adversarial_learning/feature_2026_01")  # 待检测的特征数据目录
     OUTPUT_FILE = "suspicious_relays_lightgbm.txt"  # LightGBM检测结果输出文件
-    MAL_RELAY_PATH = "/mnt/data/ljy/darknet/feature_attract/mal_ip_port_list_2026_01.txt"  # 已知恶意中继列表
+    MAL_RELAY_PATH = os.path.join(BASE_DIR, "feature_attract/mal_ip_port_list_2026_01.txt")  # 已知恶意中继列表
     DETECTION_THRESHOLD = 0.1  # 与训练时一致的判定阈值（建议使用训练时的阈值）
     
     # 启动检测

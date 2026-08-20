@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import json
 import re
 import numpy as np
@@ -11,10 +14,10 @@ from matplotlib.cm import ScalarMappable
 from multiprocessing import Pool, cpu_count
 
 # 配置参数
-MALICIOUS_RELAYS_FILE = r"/data/ljy/darknet/feature_attract/set_feature/malicious_relays_result.txt"  # 恶意中继列表文件
-BW_JSON_DIR = r"/data/ljy/darknet/feature_attract/bandwidth_feature/all_feature"  # 带宽数据目录
-MAPPING_FILE_PATH = r"/data/ljy/darknet/feature_attract/bandwidth_feature/relay_time_fingerprint_mapping.txt"
-OUTPUT_DIR = r"/data/ljy/darknet/feature_attract/bandwidth_feature/pic"
+MALICIOUS_RELAYS_FILE = os.path.join(BASE_DIR, "feature_attract/set_feature/malicious_relays_result.txt")  # 恶意中继列表文件
+BW_JSON_DIR = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_feature")  # 带宽数据目录
+MAPPING_FILE_PATH = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/relay_time_fingerprint_mapping.txt")
+OUTPUT_DIR = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/pic")
 INSTITUTIONS = ["US1", "US2", "US3", "AT", "DE", "SE"]
 BW_MEAN_INDEXES = [1, 8, 15, 22, 29, 36]
 

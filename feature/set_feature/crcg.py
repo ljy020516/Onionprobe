@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 # CRCG特征提取一体化脚本（支持单个月份）
 import os
 import sys
@@ -235,9 +238,9 @@ def main():
     parser = argparse.ArgumentParser(description='CRCG特征提取一体化脚本（支持单个月份）')
     parser.add_argument('--year', type=int, required=True, help='年份')
     parser.add_argument('--month', type=int, required=True, help='月份')
-    parser.add_argument('--dataset_root', type=str, default='/mnt/data/ljy/darknet/dataset', 
+    parser.add_argument('--dataset_root', type=str, default=os.path.join(BASE_DIR, 'dataset'), 
                         help='数据集根目录路径')
-    parser.add_argument('--output_root', type=str, default='/mnt/data/ljy/darknet/feature_attract', 
+    parser.add_argument('--output_root', type=str, default=os.path.join(BASE_DIR, 'feature_attract'), 
                         help='输出根目录路径')
     parser.add_argument('--skip_existing', action='store_true', 
                         help='跳过已存在的特征文件')

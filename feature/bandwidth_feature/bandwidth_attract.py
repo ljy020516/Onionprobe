@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import re
 import json
 import glob
@@ -60,7 +63,7 @@ def infer_bandwidth_dirs_from_relay_file(relay_file_path):
         return dirs
     else:
         # 默认返回
-        base_path = "/mnt/data/ljy/darknet/dataset"
+        base_path = os.path.join(BASE_DIR, "dataset")
         return [
             os.path.join(base_path, "bandwidths-2024-12"),
             os.path.join(base_path, "bandwidths-2025-01")
@@ -144,7 +147,7 @@ def supplement_from_previous_months(relays, processed_ips, output_base_path):
         
     print(f"尝试从之前的月份(2025_01 - 2025_12)中补充缺失的中继数据...")
     
-    dirs = [f"/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_feature_2025_{m:02d}" for m in range(1, 13)]
+    dirs = [os.path.join(BASE_DIR, f"feature_attract/bandwidth_feature/all_feature_2025_{m:02d}") for m in range(1, 13)]
     
     file_to_ips = {}
     ip_to_file = {}
@@ -488,7 +491,7 @@ def main():
     # 创建参数解析器
     parser = argparse.ArgumentParser(description='提取带宽特征')
     parser.add_argument('--relay-file', type=str, required=True,
-                      help='中继文件路径，例如 /mnt/data/ljy/darknet/feature_attract/bandwidth_feature/fingerprint/relay_time_fingerprint_mapping_2025_01.txt')
+                      help='中继文件路径，例如 BASE_DIR/feature_attract/bandwidth_feature/fingerprint/relay_time_fingerprint_mapping_2025_01.txt')
     parser.add_argument('--output-base-path', type=str, required=True,
                       help='输出文件基础路径')
     parser.add_argument('--us-institution-mapping', type=str, required=True,

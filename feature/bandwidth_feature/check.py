@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import re
 import sys
 from datetime import datetime
@@ -199,8 +202,8 @@ def save_detection_results(result, output_file):
 
 
 def main():
-    INPUT_FILE = r"//mnt/data/ljy/darknet/feature_attract/bandwidth_feature/fingerprint/relay_time_fingerprint_mapping_2025_01.txt"
-    OUTPUT_FILE = r"/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/fingerprint/overlapping_fingerprint_groups.txt"
+    INPUT_FILE = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/fingerprint/relay_time_fingerprint_mapping_2025_01.txt")
+    OUTPUT_FILE = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/fingerprint/overlapping_fingerprint_groups.txt")
     
     # 加载数据（严格过滤无指纹）
     relays = load_relay_segments(INPUT_FILE)

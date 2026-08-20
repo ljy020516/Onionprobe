@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 # 提取Tor网络中继信息
 # 支持通过命令行参数指定年份和月份
 
@@ -11,7 +14,7 @@ from tqdm import tqdm
 
 def extract_relays_with_times_for_month(year, month, full_output_file, simple_output_file):
     """为特定年月提取中继信息并同时生成简化列表"""
-    base_dir = Path(r"/mnt/data/ljy/darknet/dataset")
+    base_dir = Path(os.path.join(BASE_DIR, "dataset"))
     
     # 存储中继信息：{ip_port: {"first": 首次出现文件, "last": 最后出现文件}}
     relays = {}

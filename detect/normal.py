@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import glob
 import numpy as np
@@ -252,7 +255,7 @@ def calculate_metrics(real_data, fake_data, num_samples=1000):
     return np.mean(w_dists)
 
 def train_wgan_gp():
-    data_dir = "/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025"
+    data_dir = os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
     

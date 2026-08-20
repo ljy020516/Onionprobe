@@ -1,10 +1,13 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import json
 import glob
 import os
 from pathlib import Path
 
-target_file = Path('/mnt/data/ljy/darknet/feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt')
-out_dir = Path('/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_2024_2025')
+target_file = Path(os.path.join(BASE_DIR, 'feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt'))
+out_dir = Path(os.path.join(BASE_DIR, 'feature_attract/bandwidth_feature/all_2024_2025'))
 out_dir.mkdir(parents=True, exist_ok=True)
 
 print("Loading original targets...")
@@ -103,7 +106,7 @@ def process_dir(d_path):
 
 # 搜索 2025 年 07 月 到 12 月
 months_to_search = ["07", "08", "09", "10", "11", "12"]
-base_path = '/mnt/data/ljy/darknet/feature_attract/bandwidth_feature'
+base_path = os.path.join(BASE_DIR, 'feature_attract/bandwidth_feature')
 
 for month in months_to_search:
     dir_name = f"{base_path}/all_2025_{month}"

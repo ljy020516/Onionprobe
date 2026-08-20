@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import json
 from tqdm import tqdm
 from joblib import Parallel, delayed
@@ -46,8 +49,8 @@ def process_single_file(file_path):
 
 def main():
     # 配置路径
-    input_dir = "/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_feature_2026_02"
-    output_dir = "/mnt/data/ljy/darknet/feature_attract/bandwidth_feature/all_2026_02"
+    input_dir = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_feature_2026_02")
+    output_dir = os.path.join(BASE_DIR, "feature_attract/bandwidth_feature/all_2026_02")
     batch_size = 1000  # 每1000个中继存一个文件
     max_workers = multiprocessing.cpu_count()  # 使用所有可用CPU核心
     

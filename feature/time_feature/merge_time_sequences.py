@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import json
 
 def load_target_relays(filepath):
@@ -11,18 +14,18 @@ def load_target_relays(filepath):
     return relays
 
 def main():
-    target_relays_path = "/mnt/data/ljy/darknet/feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt"
-    out_path = "/mnt/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_2024_2025.txt"
+    target_relays_path = os.path.join(BASE_DIR, "feature_attract/set_feature/consensus_data/2024_2025_all_relays.txt")
+    out_path = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_2024_2025.txt")
     
     targets = load_target_relays(target_relays_path)
     print(f"Loaded {len(targets)} target relays.")
     
     # 查找这些文件
     files = [
-        "/mnt/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_last720.txt"
+        os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_last720.txt")
     ]
     for month in range(1, 13):
-        files.append(f"/mnt/data/ljy/darknet/feature_attract/time_feature/time_sequence/relays_time_sequences_2025-{month:02d}.txt")
+        files.append(os.path.join(BASE_DIR, f"feature_attract/time_feature/time_sequence/relays_time_sequences_2025-{month:02d}.txt"))
     
     # 我们只保留 720 长度的序列，如果有的话
     final_seqs = {}

@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+import os
 import ujson
 import re
 import numpy as np
@@ -335,8 +338,8 @@ def print_all_stats(results):
 
 if __name__ == "__main__":
     # 数据路径
-    feature_dir = "/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025"
-    relay_info_path = "/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data/2024_2025.json"
+    feature_dir = os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025")
+    relay_info_path = os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data/2024_2025.json")
     
     # 提取标签和属性
     label_mapping = extract_label_mapping_parallel(feature_dir)

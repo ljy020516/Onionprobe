@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import numpy as np
 import matplotlib.pyplot as plt
 import os
@@ -641,10 +644,10 @@ def plot_distance_distribution(distance_matrix, save_path, output_dir):
 
 def main():
     # 路径配置
-    input_file = r"/mnt/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_2024_2025.txt"
-    group_info_path = r"/mnt/data/ljy/darknet/feature_attract/time_feature/group_distances/group_info_2024_2025.json"
-    distance_path = r"/mnt/data/ljy/darknet/feature_attract/time_feature/group_distances/group_distance_2024_2025.csv"
-    output_dir = r"/data/ljy/darknet/feature_attract/time_feature/heatmaps_optics"
+    input_file = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_2024_2025.txt")
+    group_info_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/group_info_2024_2025.json")
+    distance_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/group_distance_2024_2025.csv")
+    output_dir = os.path.join(BASE_DIR, "feature_attract/time_feature/heatmaps_optics")
     os.makedirs(output_dir, exist_ok=True)
     
     # 1. 并行解析时间序列

@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import re
 import sys
 import argparse
@@ -20,13 +23,13 @@ def main():
     # 创建参数解析器
     parser = argparse.ArgumentParser(description='生成中继时间序列特征')
     parser.add_argument('--occurrence-file', type=str, 
-                      default=r"/mnt/data/ljy/darknet/feature_attract/relay_first_last_occurrence_2025.txt",
+                      default=os.path.join(BASE_DIR, "feature_attract/relay_first_last_occurrence_2025.txt"),
                       help='中继首次和最后出现时间文件路径')
     parser.add_argument('--output-file', type=str,
-                      default=r"/mnt/data/ljy/darknet/feature_attract/all_relays_time_sequences_2025.txt",
+                      default=os.path.join(BASE_DIR, "feature_attract/all_relays_time_sequences_2025.txt"),
                       help='输出文件路径')
     parser.add_argument('--base-dir', type=str,
-                      default=r"/mnt/data/ljy/darknet/dataset",
+                      default=os.path.join(BASE_DIR, "dataset"),
                       help='数据集基础目录路径')
     
     # 解析命令行参数

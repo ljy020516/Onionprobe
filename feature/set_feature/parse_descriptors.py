@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 
 """
 从Tor描述符文件中提取中继信息
@@ -378,13 +381,13 @@ def main():
     parser.add_argument('--year', type=int, required=True, help='年份，例如：2025')
     parser.add_argument('--month', type=int, required=True, help='月份（1-12），例如：7')
     parser.add_argument('--descriptor_base', type=str, 
-                        default=r"/mnt/data/ljy/darknet/dataset",
+                        default=os.path.join(BASE_DIR, "dataset"),
                         help='描述符文件根目录')
     parser.add_argument('--output_dir', type=str, 
-                        default=r"/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data",
+                        default=os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data"),
                         help='输出文件目录')
     parser.add_argument('--existing_descriptor_path', type=str,
-                        default=r"/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data/2025.json",
+                        default=os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data/2025.json"),
                         help='已有描述符数据文件路径')
     
     args = parser.parse_args()
@@ -395,7 +398,7 @@ def main():
         sys.exit(1)
     
     # 默认的已有描述符数据文件路径
-    # existing_descriptor_path = "/data/ljy/darknet/feature_attract/set_feature/descriptor_data/2025.json"
+    # existing_descriptor_path = os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data/2025.json")
     
     print(f"📅 处理月份：{args.year}-{args.month:02d}")
     print(f"📂 输出目录：{args.output_dir}")

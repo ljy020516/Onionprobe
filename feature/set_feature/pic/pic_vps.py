@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+import os
 import ujson
 import matplotlib.pyplot as plt
 from collections import Counter
@@ -235,8 +238,8 @@ def analyze_vps_provider_distribution(feature_dir, relay_info_path, output_dir='
 
 if __name__ == "__main__":
     # 数据路径
-    feature_directory = "/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025"
-    relay_info_file = "/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data/2024_2025.json"
+    feature_directory = os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025")
+    relay_info_file = os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data/2024_2025.json")
     
     # 执行分析
     analyze_vps_provider_distribution(feature_directory, relay_info_file)

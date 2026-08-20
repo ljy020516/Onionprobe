@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 # 中继IP信息批量查询工具
 # 支持通过命令行参数指定输入输出文件路径
 
@@ -332,7 +335,7 @@ def main():
     parser = argparse.ArgumentParser(description="中继IP信息批量查询工具")
     parser.add_argument("--input_file", type=str, required=True, 
                         help="输入文件路径（包含中继IP和端口信息）")
-    parser.add_argument("--existing_info_file", type=str, default="/mnt/data/ljy/darknet/feature_attract/set_feature/descriptor_data/relay_info_results.json",
+    parser.add_argument("--existing_info_file", type=str, default=os.path.join(BASE_DIR, "feature_attract/set_feature/descriptor_data/relay_info_results.json"),
                         help="现有信息文件路径")
     parser.add_argument("--output_file", type=str, required=True, 
                         help="输出文件路径")

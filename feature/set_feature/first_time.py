@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import re
 from collections import defaultdict
 
@@ -12,9 +15,9 @@ def extract_date_from_path(file_path):
 
 def main():
     # 输入文件路径
-    input_file = r"/data/ljy/darknet/feature_attract/relays/relay_first_2025.txt"
+    input_file = os.path.join(BASE_DIR, "feature_attract/relays/relay_first_2025.txt")
     # 输出目录
-    output_dir = r"/data/ljy/darknet/feature_attract/relays/by_month_2025"
+    output_dir = os.path.join(BASE_DIR, "feature_attract/relays/by_month_2025")
     os.makedirs(output_dir, exist_ok=True)
     
     # 存储每个月份的中继IP:端口

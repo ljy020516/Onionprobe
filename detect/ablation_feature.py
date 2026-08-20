@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
 
 import os
 import sys
@@ -799,7 +802,7 @@ def feature_ablation_training(
 def run_feature_ablation():
     import argparse
     parser = argparse.ArgumentParser(description='特征消融实验')
-    parser.add_argument('--data_dir', type=str, default="/mnt/data/ljy/darknet/adversarial_learning/feature_2024_2025")
+    parser.add_argument('--data_dir', type=str, default=os.path.join(BASE_DIR, "adversarial_learning/feature_2024_2025"))
     parser.add_argument('--normal_gen', type=str, required=True)
     parser.add_argument('--malicious_gen', type=str, required=True)
     parser.add_argument('--epochs', type=int, default=1500)

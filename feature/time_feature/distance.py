@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import numpy as np
 import os
 import json
@@ -239,8 +242,8 @@ def compute_group_distances(unique_sequences, output_csv_path, batch_size=200, c
 
 def main(input_file, group_info_path, distance_path):
     # -------------------------- 关键修改：输入文件需为720长度序列文件 --------------------------
-    # input_file = r"/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt"  # 替换为你的720长度序列文件路径
-    # output_dir = r"/data/ljy/darknet/feature_attract/time_feature/group_distances"  # 输出目录（新增240blocks后缀区分）
+    # input_file = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt")  # 替换为你的720长度序列文件路径
+    # output_dir = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances")  # 输出目录（新增240blocks后缀区分）
     # os.makedirs(output_dir, exist_ok=True)  # 自动创建目录（若不存在）
     
     # 1. 解析720长度原始数据

@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -64,7 +67,7 @@ if __name__ == "__main__":
     TRUE_NEGATIVE  = 14913  # 实际正常，预测正常
     
     # 自定义保存路径
-    OUTPUT_FILE = "/mnt/data/ljy/darknet/adversarial_learning/custom_confusion_matrix.png"
+    OUTPUT_FILE = os.path.join(BASE_DIR, "adversarial_learning/custom_confusion_matrix.png")
     
     # 调用绘图函数
     plot_confusion_matrix(

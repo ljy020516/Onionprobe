@@ -1,4 +1,7 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+import os
 import json
 import time
 import numpy as np
@@ -34,7 +37,7 @@ warnings.filterwarnings('ignore')
 
 # Global Config
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-DATA_DIR = "/mnt/data/ljy/darknet/adversarial_learning/feature"
+DATA_DIR = os.path.join(BASE_DIR, "adversarial_learning/feature")
 SEED = 42
 BATCH_SIZE = 512
 EPOCHS = 300  # For DL models
@@ -985,8 +988,8 @@ def main():
     print("\n>>> Starting Condition B: Adversarial Augmentation")
     
     # Hardcoded paths
-    normal_gen_path = "/mnt/data/ljy/darknet/adversarial_learning/last_model/generator_epoch_3000.pth"
-    malicious_gen_path = "/mnt/data/ljy/darknet/adversarial_learning/last_model/generator_epoch_3000.pth"
+    normal_gen_path = os.path.join(BASE_DIR, "adversarial_learning/last_model/generator_epoch_3000.pth")
+    malicious_gen_path = os.path.join(BASE_DIR, "adversarial_learning/last_model/generator_epoch_3000.pth")
     
     # Calculate counts and splits
     # Target: Total Normal = Original Normal Count

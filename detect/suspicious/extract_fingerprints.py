@@ -1,11 +1,14 @@
 import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+import os
 import re
 from datetime import datetime
 
 # ====== 参数配置 ======
-SUSPICIOUS_FILE = "/mnt/data/ljy/darknet/adversarial_learning/suspicious/suspicious_relays_discriminator_2026_02.txt"
-FINGERPRINT_FILE = "/mnt/data/ljy/darknet/feature_attract/relay_fingerprints_result_2026_02.txt"
-OUTPUT_FILE = "/mnt/data/ljy/darknet/torps-master/suspicious_fingerprint/suspicious_fingerprints_2026_02.txt"
+SUSPICIOUS_FILE = os.path.join(BASE_DIR, "adversarial_learning/suspicious/suspicious_relays_discriminator_2026_02.txt")
+FINGERPRINT_FILE = os.path.join(BASE_DIR, "feature_attract/relay_fingerprints_result_2026_02.txt")
+OUTPUT_FILE = os.path.join(BASE_DIR, "torps-master/suspicious_fingerprint/suspicious_fingerprints_2026_02.txt")
 
 # ====== 1. 读取可疑中继 IP:Port ======
 suspicious_ips = set()

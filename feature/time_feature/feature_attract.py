@@ -1,3 +1,6 @@
+import os
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 import numpy as np
 import os
 import json
@@ -489,10 +492,10 @@ def map_features_to_relays(data, clustering_result, group_feature_mapping, all_r
 # -------------------------- 4. 主函数（整合所有逻辑） --------------------------
 def main(input_time_seq_file, group_info_path, distance_path, output_feature_file):
     # -------------------------- 路径配置（请根据实际情况调整） --------------------------
-    # input_time_seq_file = r"/data/ljy/darknet/feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt"  # 720长度序列文件（获取所有中继ID）
-    # group_info_path = r"/data/ljy/darknet/feature_attract/time_feature/group_distances/240block_group_info_2025.json"  # 绘图代码的group_info
-    # distance_path = r"/data/ljy/darknet/feature_attract/time_feature/group_distances/240block_group_distances_2025.csv"  # 绘图代码的CSV距离文件
-    # output_dir = r"/data/ljy/darknet/feature_attract/time_feature"
+    # input_time_seq_file = os.path.join(BASE_DIR, "feature_attract/time_feature/all_relays_time_sequences_last720_2025.txt")  # 720长度序列文件（获取所有中继ID）
+    # group_info_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/240block_group_info_2025.json")  # 绘图代码的group_info
+    # distance_path = os.path.join(BASE_DIR, "feature_attract/time_feature/group_distances/240block_group_distances_2025.csv")  # 绘图代码的CSV距离文件
+    # output_dir = os.path.join(BASE_DIR, "feature_attract/time_feature")
     # output_feature_file = os.path.join(output_dir, "relay_mixed_cluster_features_2025.json")  # 与原特征代码一致的输出文件
     # os.makedirs(output_dir, exist_ok=True)
     
